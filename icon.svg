@@ -1,0 +1,215 @@
+export interface ProductMetrics {
+  metaAds: number
+  scalability: number
+  competition: number
+  profitMargin: number
+  trendScore: number
+}
+
+export interface Product {
+  id: string
+  name: string
+  score: number
+  source: "amazon" | "flipkart"
+  category: string
+  price: number
+  aiSummary: string
+  imageUrl: string
+  productUrl: string
+  metrics: ProductMetrics
+  tags: string[]
+  trending?: boolean
+  hot?: boolean
+  newArrival?: boolean
+  verified?: boolean
+  monthlySearches: number
+  salesVelocity: string
+}
+
+export const categories = [
+  "Electronics",
+  "Fashion",
+  "Home & Kitchen",
+  "Beauty & Personal Care",
+  "Sports & Fitness",
+  "Toys & Games",
+  "Health & Wellness",
+  "Baby Products",
+  "Pet Supplies",
+  "Automotive",
+  "Garden & Outdoor",
+  "Office Supplies",
+] as const
+
+// Product templates with real product images
+const productTemplates = [
+  // Electronics
+  { name: "Wireless Bluetooth Earbuds TWS", category: "Electronics", priceRange: [799, 2999], tags: ["audio", "wireless", "portable"], image: "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?w=400&h=400&fit=crop" },
+  { name: "Smart Fitness Band Pro", category: "Electronics", priceRange: [1299, 3999], tags: ["fitness", "health", "wearable"], image: "https://images.unsplash.com/photo-1575311373937-040b8e1fd5b6?w=400&h=400&fit=crop" },
+  { name: "Portable Mini Projector 4K", category: "Electronics", priceRange: [5999, 15999], tags: ["entertainment", "home", "portable"], image: "https://images.unsplash.com/photo-1626379953822-baec19c3accd?w=400&h=400&fit=crop" },
+  { name: "LED Ring Light 10 inch with Tripod", category: "Electronics", priceRange: [699, 1999], tags: ["content", "photography", "lighting"], image: "https://images.unsplash.com/photo-1598618443855-232ee0f819f6?w=400&h=400&fit=crop" },
+  { name: "Wireless Charging Pad Fast 15W", category: "Electronics", priceRange: [499, 1499], tags: ["charging", "wireless", "tech"], image: "https://images.unsplash.com/photo-1615526675159-e248c3021d3f?w=400&h=400&fit=crop" },
+  { name: "Portable Bluetooth Speaker 20W", category: "Electronics", priceRange: [999, 3499], tags: ["audio", "portable", "party"], image: "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=400&h=400&fit=crop" },
+  { name: "Smart WiFi Plug Socket", category: "Electronics", priceRange: [399, 999], tags: ["smart home", "automation", "energy"], image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=400&fit=crop" },
+  { name: "USB C Hub 7-in-1 Adapter", category: "Electronics", priceRange: [799, 2499], tags: ["productivity", "tech", "portable"], image: "https://images.unsplash.com/photo-1625723044792-44de16ccb4e9?w=400&h=400&fit=crop" },
+  { name: "Mechanical Gaming Keyboard RGB", category: "Electronics", priceRange: [1499, 4999], tags: ["gaming", "rgb", "mechanical"], image: "https://images.unsplash.com/photo-1595225476474-87563907a212?w=400&h=400&fit=crop" },
+  { name: "Webcam 1080P HD with Microphone", category: "Electronics", priceRange: [999, 2999], tags: ["streaming", "work", "video"], image: "https://images.unsplash.com/photo-1587826080692-f439cd0b70da?w=400&h=400&fit=crop" },
+  { name: "Portable Power Bank 20000mAh", category: "Electronics", priceRange: [799, 2499], tags: ["charging", "portable", "travel"], image: "https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?w=400&h=400&fit=crop" },
+  { name: "Smart Watch with AMOLED Display", category: "Electronics", priceRange: [2499, 7999], tags: ["wearable", "fitness", "smart"], image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=400&fit=crop" },
+  { name: "Wireless Gaming Mouse RGB", category: "Electronics", priceRange: [999, 3499], tags: ["gaming", "wireless", "rgb"], image: "https://images.unsplash.com/photo-1527814050087-3793815479db?w=400&h=400&fit=crop" },
+  { name: "Noise Cancelling Headphones", category: "Electronics", priceRange: [2999, 8999], tags: ["audio", "anc", "premium"], image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=400&fit=crop" },
+  
+  // Fashion
+  { name: "Organic Cotton Oversized T-Shirt", category: "Fashion", priceRange: [399, 999], tags: ["casual", "sustainable", "comfort"], image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&h=400&fit=crop" },
+  { name: "Slim Fit Stretch Jeans Men", category: "Fashion", priceRange: [799, 1999], tags: ["denim", "casual", "trendy"], image: "https://images.unsplash.com/photo-1542272604-787c3835535d?w=400&h=400&fit=crop" },
+  { name: "Athleisure Track Pants Unisex", category: "Fashion", priceRange: [599, 1499], tags: ["sporty", "comfort", "versatile"], image: "https://images.unsplash.com/photo-1552902865-b72c031ac5ea?w=400&h=400&fit=crop" },
+  { name: "Polarized Sunglasses UV400", category: "Fashion", priceRange: [299, 999], tags: ["accessories", "summer", "style"], image: "https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=400&h=400&fit=crop" },
+  { name: "Canvas Sneakers Casual Shoes", category: "Fashion", priceRange: [699, 1799], tags: ["footwear", "casual", "trendy"], image: "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?w=400&h=400&fit=crop" },
+  { name: "Leather Belt Premium Quality", category: "Fashion", priceRange: [399, 1299], tags: ["accessories", "formal", "leather"], image: "https://images.unsplash.com/photo-1624222247344-550fb60583dc?w=400&h=400&fit=crop" },
+  { name: "Crossbody Sling Bag Trendy", category: "Fashion", priceRange: [499, 1499], tags: ["bags", "casual", "versatile"], image: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=400&h=400&fit=crop" },
+  { name: "Printed Scarf Lightweight", category: "Fashion", priceRange: [199, 599], tags: ["accessories", "versatile", "trendy"], image: "https://images.unsplash.com/photo-1601924994987-69e26d50dc26?w=400&h=400&fit=crop" },
+  { name: "Designer Wrist Watch Classic", category: "Fashion", priceRange: [1499, 4999], tags: ["accessories", "luxury", "classic"], image: "https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=400&h=400&fit=crop" },
+  
+  // Home & Kitchen
+  { name: "Stainless Steel Insulated Bottle 1L", category: "Home & Kitchen", priceRange: [399, 999], tags: ["eco", "hydration", "durable"], image: "https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=400&h=400&fit=crop" },
+  { name: "Air Fryer Digital 4.5L Capacity", category: "Home & Kitchen", priceRange: [2999, 7999], tags: ["cooking", "healthy", "appliance"], image: "https://images.unsplash.com/photo-1626509653291-18d9a934b9db?w=400&h=400&fit=crop" },
+  { name: "Silicone Kitchen Utensils Set", category: "Home & Kitchen", priceRange: [399, 1199], tags: ["cooking", "non-stick", "durable"], image: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400&h=400&fit=crop" },
+  { name: "Automatic Soap Dispenser Touchless", category: "Home & Kitchen", priceRange: [599, 1499], tags: ["hygiene", "smart", "modern"], image: "https://images.unsplash.com/photo-1584305574647-0cc949a2bb9f?w=400&h=400&fit=crop" },
+  { name: "Portable Blender USB Rechargeable", category: "Home & Kitchen", priceRange: [699, 1799], tags: ["blender", "portable", "smoothie"], image: "https://images.unsplash.com/photo-1570222094114-d054a817e56b?w=400&h=400&fit=crop" },
+  { name: "Cast Iron Skillet Pre-Seasoned", category: "Home & Kitchen", priceRange: [799, 1999], tags: ["cooking", "durable", "traditional"], image: "https://images.unsplash.com/photo-1545558014-8692077e9b5c?w=400&h=400&fit=crop" },
+  { name: "Electric Kettle Fast Boil 1.7L", category: "Home & Kitchen", priceRange: [699, 1799], tags: ["appliance", "fast", "essential"], image: "https://images.unsplash.com/photo-1594213114663-d94db9b54bc7?w=400&h=400&fit=crop" },
+  { name: "Coffee Maker Drip Brew 12 Cup", category: "Home & Kitchen", priceRange: [1499, 3999], tags: ["coffee", "appliance", "morning"], image: "https://images.unsplash.com/photo-1517668808822-9ebb02f2a0e6?w=400&h=400&fit=crop" },
+  { name: "Non-Stick Cookware Set 5 Pieces", category: "Home & Kitchen", priceRange: [1999, 4999], tags: ["cooking", "set", "essential"], image: "https://images.unsplash.com/photo-1584990347449-39f26bb3afdf?w=400&h=400&fit=crop" },
+  
+  // Beauty & Personal Care
+  { name: "Vitamin C Serum with Hyaluronic Acid", category: "Beauty & Personal Care", priceRange: [399, 1299], tags: ["skincare", "anti-aging", "glow"], image: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=400&h=400&fit=crop" },
+  { name: "Jade Roller and Gua Sha Set", category: "Beauty & Personal Care", priceRange: [299, 899], tags: ["skincare", "massage", "natural"], image: "https://images.unsplash.com/photo-1608248597279-f99d160bfcbc?w=400&h=400&fit=crop" },
+  { name: "Hair Growth Serum Organic", category: "Beauty & Personal Care", priceRange: [499, 1499], tags: ["haircare", "growth", "natural"], image: "https://images.unsplash.com/photo-1526947425960-945c6e72858f?w=400&h=400&fit=crop" },
+  { name: "Electric Face Massager LED", category: "Beauty & Personal Care", priceRange: [799, 2499], tags: ["skincare", "massage", "led"], image: "https://images.unsplash.com/photo-1596755389378-c31d21fd1273?w=400&h=400&fit=crop" },
+  { name: "Beard Grooming Kit Complete", category: "Beauty & Personal Care", priceRange: [599, 1799], tags: ["grooming", "beard", "men"], image: "https://images.unsplash.com/photo-1621607512214-68297480165e?w=400&h=400&fit=crop" },
+  { name: "Makeup Brush Set 15 Pieces", category: "Beauty & Personal Care", priceRange: [399, 1299], tags: ["makeup", "brushes", "professional"], image: "https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=400&h=400&fit=crop" },
+  { name: "Electric Hair Straightener Ceramic", category: "Beauty & Personal Care", priceRange: [999, 2999], tags: ["haircare", "styling", "heat"], image: "https://images.unsplash.com/photo-1522338140262-f46f5913618a?w=400&h=400&fit=crop" },
+  
+  // Sports & Fitness
+  { name: "Resistance Bands Set 5 Levels", category: "Sports & Fitness", priceRange: [299, 899], tags: ["workout", "home gym", "strength"], image: "https://images.unsplash.com/photo-1598289431512-b97b0917affc?w=400&h=400&fit=crop" },
+  { name: "Yoga Mat Non-Slip Premium 6mm", category: "Sports & Fitness", priceRange: [499, 1499], tags: ["yoga", "exercise", "eco"], image: "https://images.unsplash.com/photo-1601925260368-ae2f83cf8b7f?w=400&h=400&fit=crop" },
+  { name: "Adjustable Dumbbell Set 20kg", category: "Sports & Fitness", priceRange: [2499, 6999], tags: ["weights", "strength", "home gym"], image: "https://images.unsplash.com/photo-1638536532686-d610adfc8e5c?w=400&h=400&fit=crop" },
+  { name: "Jump Rope Speed Skipping", category: "Sports & Fitness", priceRange: [199, 599], tags: ["cardio", "portable", "workout"], image: "https://images.unsplash.com/photo-1434682881908-b43d0467b798?w=400&h=400&fit=crop" },
+  { name: "Foam Roller Muscle Recovery", category: "Sports & Fitness", priceRange: [399, 1199], tags: ["recovery", "massage", "fitness"], image: "https://images.unsplash.com/photo-1518611012118-696072aa579a?w=400&h=400&fit=crop" },
+  { name: "Ab Wheel Roller with Knee Pad", category: "Sports & Fitness", priceRange: [299, 799], tags: ["core", "strength", "workout"], image: "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=400&h=400&fit=crop" },
+  { name: "Sports Water Bottle 750ml BPA Free", category: "Sports & Fitness", priceRange: [199, 599], tags: ["hydration", "gym", "portable"], image: "https://images.unsplash.com/photo-1523362628745-0c100150b504?w=400&h=400&fit=crop" },
+  { name: "Gym Gloves with Wrist Support", category: "Sports & Fitness", priceRange: [299, 899], tags: ["gym", "protection", "grip"], image: "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=400&h=400&fit=crop" },
+  
+  // Toys & Games
+  { name: "Building Blocks Set 1000 Pieces", category: "Toys & Games", priceRange: [699, 1999], tags: ["creative", "educational", "kids"], image: "https://images.unsplash.com/photo-1587654780291-39c9404d746b?w=400&h=400&fit=crop" },
+  { name: "Remote Control Car Off-Road 4WD", category: "Toys & Games", priceRange: [999, 3499], tags: ["rc", "outdoor", "fun"], image: "https://images.unsplash.com/photo-1594787318286-3d835c1d207f?w=400&h=400&fit=crop" },
+  { name: "Puzzle 1000 Pieces Adults", category: "Toys & Games", priceRange: [399, 999], tags: ["puzzle", "brain", "relaxing"], image: "https://images.unsplash.com/photo-1494059980473-813e73ee784b?w=400&h=400&fit=crop" },
+  { name: "Board Game Strategy Family", category: "Toys & Games", priceRange: [599, 1799], tags: ["family", "strategy", "fun"], image: "https://images.unsplash.com/photo-1611371805429-8b5c1b2c34ba?w=400&h=400&fit=crop" },
+  { name: "Drone Mini with Camera HD", category: "Toys & Games", priceRange: [1999, 5999], tags: ["drone", "camera", "tech"], image: "https://images.unsplash.com/photo-1507582020474-9a35b7d455d9?w=400&h=400&fit=crop" },
+  
+  // Health & Wellness
+  { name: "Digital Thermometer Infrared", category: "Health & Wellness", priceRange: [499, 1499], tags: ["health", "monitoring", "contactless"], image: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&h=400&fit=crop" },
+  { name: "Pulse Oximeter Fingertip", category: "Health & Wellness", priceRange: [399, 1199], tags: ["health", "monitoring", "portable"], image: "https://images.unsplash.com/photo-1631549916768-4119b2e5f926?w=400&h=400&fit=crop" },
+  { name: "Essential Oil Diffuser 500ml", category: "Health & Wellness", priceRange: [699, 1999], tags: ["aromatherapy", "relaxation", "home"], image: "https://images.unsplash.com/photo-1608571423902-eed4a5ad8108?w=400&h=400&fit=crop" },
+  { name: "Massage Gun Deep Tissue", category: "Health & Wellness", priceRange: [1999, 5999], tags: ["massage", "recovery", "muscle"], image: "https://images.unsplash.com/photo-1616401784845-180882ba9ba8?w=400&h=400&fit=crop" },
+  { name: "Posture Corrector Back Brace", category: "Health & Wellness", priceRange: [399, 1199], tags: ["posture", "back", "comfort"], image: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=400&h=400&fit=crop" },
+  { name: "Sleep Mask Silk Premium", category: "Health & Wellness", priceRange: [199, 699], tags: ["sleep", "travel", "comfort"], image: "https://images.unsplash.com/photo-1520013817300-1f4c1cb245ef?w=400&h=400&fit=crop" },
+  
+  // Baby Products
+  { name: "Baby Carrier Ergonomic 4-in-1", category: "Baby Products", priceRange: [1299, 3499], tags: ["baby", "carrier", "ergonomic"], image: "https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?w=400&h=400&fit=crop" },
+  { name: "Silicone Baby Bibs Set of 5", category: "Baby Products", priceRange: [399, 999], tags: ["baby", "feeding", "easy-clean"], image: "https://images.unsplash.com/photo-1515488042361-ee00e0ddd4e4?w=400&h=400&fit=crop" },
+  { name: "Baby Monitor Camera WiFi", category: "Baby Products", priceRange: [1999, 4999], tags: ["baby", "safety", "smart"], image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=400&fit=crop" },
+  { name: "Teething Toys Set Silicone", category: "Baby Products", priceRange: [299, 799], tags: ["baby", "teething", "safe"], image: "https://images.unsplash.com/photo-1596461404969-9ae70f2830c1?w=400&h=400&fit=crop" },
+  { name: "Diaper Bag Backpack Multifunction", category: "Baby Products", priceRange: [999, 2499], tags: ["baby", "travel", "organized"], image: "https://images.unsplash.com/photo-1544511916-0148ccdeb877?w=400&h=400&fit=crop" },
+  
+  // Pet Supplies
+  { name: "Automatic Pet Feeder Smart", category: "Pet Supplies", priceRange: [1499, 3999], tags: ["pet", "feeding", "smart"], image: "https://images.unsplash.com/photo-1601758124510-52d02ddb7cbd?w=400&h=400&fit=crop" },
+  { name: "Dog Harness No-Pull Adjustable", category: "Pet Supplies", priceRange: [399, 1199], tags: ["dog", "walking", "comfortable"], image: "https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=400&h=400&fit=crop" },
+  { name: "Cat Tree Tower Multi-Level", category: "Pet Supplies", priceRange: [1999, 4999], tags: ["cat", "furniture", "play"], image: "https://images.unsplash.com/photo-1545249390-6bdfa286032f?w=400&h=400&fit=crop" },
+  { name: "Pet Grooming Brush Self-Cleaning", category: "Pet Supplies", priceRange: [299, 899], tags: ["pet", "grooming", "shedding"], image: "https://images.unsplash.com/photo-1583512603806-077998240c7a?w=400&h=400&fit=crop" },
+  { name: "Interactive Dog Toy Ball", category: "Pet Supplies", priceRange: [399, 999], tags: ["dog", "toy", "interactive"], image: "https://images.unsplash.com/photo-1535294435445-d7249524ef2e?w=400&h=400&fit=crop" },
+  
+  // Automotive
+  { name: "Car Phone Mount Magnetic", category: "Automotive", priceRange: [299, 899], tags: ["car", "phone", "hands-free"], image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=400&fit=crop" },
+  { name: "Dash Cam 1080P Front and Rear", category: "Automotive", priceRange: [1999, 4999], tags: ["car", "safety", "recording"], image: "https://images.unsplash.com/photo-1617531653332-bd46c24f2068?w=400&h=400&fit=crop" },
+  { name: "Car Vacuum Cleaner Portable", category: "Automotive", priceRange: [699, 1999], tags: ["car", "cleaning", "portable"], image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=400&fit=crop" },
+  { name: "Tire Inflator Portable Air Compressor", category: "Automotive", priceRange: [999, 2999], tags: ["car", "emergency", "portable"], image: "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?w=400&h=400&fit=crop" },
+  
+  // Garden & Outdoor
+  { name: "Solar Garden Lights Set of 8", category: "Garden & Outdoor", priceRange: [799, 1999], tags: ["garden", "solar", "decoration"], image: "https://images.unsplash.com/photo-1558171813-4c088753af8f?w=400&h=400&fit=crop" },
+  { name: "Portable Hammock with Stand", category: "Garden & Outdoor", priceRange: [1999, 4999], tags: ["outdoor", "relaxation", "camping"], image: "https://images.unsplash.com/photo-1526481280693-3bfa7568e0f3?w=400&h=400&fit=crop" },
+  { name: "Garden Tool Set 10 Pieces", category: "Garden & Outdoor", priceRange: [699, 1799], tags: ["garden", "tools", "durable"], image: "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=400&h=400&fit=crop" },
+  { name: "Outdoor String Lights LED 50ft", category: "Garden & Outdoor", priceRange: [599, 1499], tags: ["outdoor", "decoration", "party"], image: "https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?w=400&h=400&fit=crop" },
+  { name: "Camping Tent 4 Person Waterproof", category: "Garden & Outdoor", priceRange: [2499, 5999], tags: ["camping", "outdoor", "adventure"], image: "https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=400&h=400&fit=crop" },
+  
+  // Office Supplies
+  { name: "Desk Organizer Wood Multi-Compartment", category: "Office Supplies", priceRange: [499, 1299], tags: ["office", "organization", "aesthetic"], image: "https://images.unsplash.com/photo-1544816155-12df9643f363?w=400&h=400&fit=crop" },
+  { name: "Ergonomic Mouse Pad with Wrist Rest", category: "Office Supplies", priceRange: [299, 799], tags: ["office", "ergonomic", "comfort"], image: "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=400&h=400&fit=crop" },
+  { name: "Monitor Stand Riser with Storage", category: "Office Supplies", priceRange: [699, 1799], tags: ["office", "ergonomic", "storage"], image: "https://images.unsplash.com/photo-1593642632559-0c6d3fc62b89?w=400&h=400&fit=crop" },
+  { name: "Laptop Stand Aluminum Adjustable", category: "Office Supplies", priceRange: [799, 2499], tags: ["office", "ergonomic", "portable"], image: "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=400&h=400&fit=crop" },
+  { name: "Desk Lamp LED with USB Charging", category: "Office Supplies", priceRange: [599, 1499], tags: ["office", "lighting", "smart"], image: "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=400&h=400&fit=crop" },
+]
+
+function getRandomInt(min: number, max: number): number {
+  return Math.floor(Math.random() * (max - min + 1)) + min
+}
+
+function generateProduct(template: typeof productTemplates[0], index: number): Product {
+  const source = Math.random() > 0.5 ? "amazon" : "flipkart" as const
+  const price = getRandomInt(template.priceRange[0], template.priceRange[1])
+  const metaAds = getRandomInt(4, 10)
+  const scalability = getRandomInt(4, 10)
+  const competition = getRandomInt(3, 10)
+  const profitMargin = getRandomInt(15, 45)
+  const trendScore = getRandomInt(5, 10)
+  const score = Math.round((metaAds + scalability + (10 - competition) + trendScore) / 4)
+  
+  const summaries = [
+    `Strong demand with ${getRandomInt(10, 50)}K monthly searches. Excellent for ${source === "amazon" ? "FBA" : "Flipkart Assured"} sellers.`,
+    `Trending product with ${profitMargin}% profit margin potential. Low competition in this niche.`,
+    `High conversion rate product. Perfect for social media marketing and Meta ads.`,
+    `Consistent sales velocity. Great for building a sustainable dropshipping business.`,
+    `Viral potential on social platforms. ${getRandomInt(20, 80)}% of traffic from Instagram/Facebook.`,
+  ]
+
+  return {
+    id: `product-${index}`,
+    name: template.name,
+    score,
+    source,
+    category: template.category,
+    price,
+    aiSummary: summaries[getRandomInt(0, summaries.length - 1)],
+    imageUrl: template.image,
+    productUrl: "#",
+    metrics: {
+      metaAds,
+      scalability,
+      competition,
+      profitMargin,
+      trendScore,
+    },
+    tags: template.tags,
+    trending: Math.random() > 0.7,
+    hot: Math.random() > 0.85,
+    newArrival: Math.random() > 0.8,
+    verified: Math.random() > 0.5,
+    monthlySearches: getRandomInt(5000, 100000),
+    salesVelocity: ["Low", "Medium", "High", "Very High"][getRandomInt(0, 3)],
+  }
+}
+
+// Generate 100 products
+export const products: Product[] = []
+let productIndex = 0
+
+// Repeat templates to get 100 products with slight variations
+while (products.length < 100) {
+  for (const template of productTemplates) {
+    if (products.length >= 100) break
+    products.push(generateProduct(template, productIndex++))
+  }
+}
+
+// Shuffle the products
+products.sort(() => Math.random() - 0.5)
